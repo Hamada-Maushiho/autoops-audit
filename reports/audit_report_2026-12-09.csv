@@ -1,0 +1,6 @@
+Timestamp,Check_ID,Category,Control_Description,Status,Finding_Detail,Remediation_Action
+2026-12-09 16:36:01,AUD-01,Kubernetes,Status Kesiapan Node Cluster,PASS,Node control-plane berstatus Ready,Tidak ada
+2026-12-09 16:36:01,AUD-02,Kubernetes,High Availability Payment API (Min 2 Pod),PASS,2/2 Pod berstatus Running,Tidak ada
+2026-12-09 16:36:01,AUD-03,Network Security,Isolasi Jaringan Internal Payment Service,PASS,Service menggunakan ClusterIP (tidak terekspos langsung ke publik),Tidak ada
+2026-12-09 16:36:01,AUD-04,Container Governance,Penggunaan Versi Image Spesifik (Non-Latest),PASS,Menggunakan tag versi eksplisit (payment-api:v1),Tidak ada
+2026-12-09 16:36:01,AUD-05,Linux System,Kapasitas Penyimpanan Server (<80%),PASS,Penggunaan disk saat ini 46.2%,Tidak ada
