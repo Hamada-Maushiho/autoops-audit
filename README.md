@@ -4,18 +4,21 @@ Proyek otomasi infrastruktur yang dirancang untuk menyederhanakan operasional ha
 
 ## Pemetaan Kompetensi Infrastruktur
 Proyek ini mencakup seluruh siklus dasar operasional IT Infrastructure & Automation:
-- **Linux Administration:** Manajemen sistem file, hak akses eksekusi (`chmod`), pembersihan log otomatis, serta diagnostik sistem (`df`, `free`) dan jaringan (`ping`, `ss`).
+- **Linux Administration:** Manajemen sistem file, hak akses eksekusi (`chmod`), penjadwalan (`cron`), pembersihan log otomatis, serta diagnostik sistem (`df`, `free`) dan jaringan (`ping`, `ss`, TCP check).
 - **Container & Orchestration (Docker & Kubernetes):** Pengemasan aplikasi Python menjadi Docker image (`payment-api:v1`) dan orkestrasi High Availability (2 replika Pod) menggunakan Kubernetes (`kind` & `kubectl`).
-- **Bash Scripting:** Skrip pemeliharaan BAU terjadwal menggunakan variabel, fungsi, perulangan (`loop`), dan pencatatan log otomatis.
-- **Python Automation & Risk Audit:** Mesin audit otomatis berbasis Python untuk memeriksa konfigurasi Kubernetes, isolasi jaringan (`ClusterIP`), kebijakan versi image, dan kapasitas server, lengkap dengan ekspor laporan audit dalam format CSV.
+- **Bash Scripting & Scheduling:** Skrip pemeliharaan BAU modular dengan *real-time timestamp*, fungsi, perulangan (`loop`), dan penjadwalan otomatis via **Cron Job** serta **GitHub Actions**.
+- **Python Automation & Risk Audit:** Mesin audit otomatis berbasis Python untuk memeriksa kesiapan klaster Kubernetes, isolasi jaringan (`ClusterIP`), kebijakan versi image, dan kapasitas server, lengkap dengan ekspor laporan audit dalam format CSV.
 - **Cloud Infrastructure as Code (Terraform):** Definisi provisi instance EC2, jaringan VPC, dan aturan firewall Security Group pada AWS (`cloud/main.tf`).
 - **IT Governance & SOP:** Dokumentasi standar operasional dan panduan remediasi temuan audit bagi staf operasional (`docs/SOP_GOVERNANCE.md`).
 
 ## Struktur Repositori
 ```text
 autoops-audit/
+├── .github/workflows/    # Pipeline otomasi CI & jadwal harian GitHub Actions
 ├── app/                  # Aplikasi simulasi Payment API & Dockerfile
+├── assets/               # Bukti screenshot eksekusi klaster & otomasi
 ├── cloud/                # Konfigurasi Terraform AWS (Instance, Network, Security)
+├── cron/                 # Contoh konfigurasi jadwal rutin Linux Cron Job
 ├── docs/                 # Panduan SOP & Corporate Governance
 ├── k8s/                  # Manifest Kubernetes (Deployment & ClusterIP Service)
 ├── reports/              # Hasil laporan audit kepatuhan otomatis (CSV)
@@ -43,7 +46,15 @@ autoops-audit/
    python3 scripts/security_audit.py
    ```
 
-## Contoh Output Laporan Audit (`reports/audit_report.csv`)
+## Bukti Eksekusi & Output Laporan Audit
+
+### Status Klaster Kubernetes (Node & High Availability Pods)
+![Kubernetes Nodes and Pods](assets/k8s-status.png)
+
+### Output Otomasi BAU & Audit
+![BAU and Audit Execution](assets/bau-audit.png)
+
+### Ringkasan Hasil Laporan Audit (`reports/audit_report.csv`)
 | Check_ID | Category | Control_Description | Status | Finding_Detail |
 | :--- | :--- | :--- | :--- | :--- |
 | `AUD-01` | Kubernetes | Status Kesiapan Node Cluster | `PASS` | Node control-plane berstatus Ready |

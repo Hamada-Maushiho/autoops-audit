@@ -1,0 +1,7 @@
+# Jadwal Otomasi Infrastruktur BAU & Security Audit (Format: Menit Jam Tanggal Bulan Hari)
+
+# Jalankan pemeliharaan harian BAU setiap hari pukul 02:00
+0 2 * * * cd /opt/autoops-audit && ./scripts/bau_maintenance.sh >> /var/log/autoops_cron.log 2>&1
+
+# Jalankan audit keamanan & ekspor laporan CSV setiap hari pukul 03:00
+0 3 * * * cd /opt/autoops-audit && /usr/bin/python3 ./scripts/security_audit.py >> /var/log/autoops_audit.log 2>&1

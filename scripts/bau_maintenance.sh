@@ -1,7 +1,6 @@
 #!/bin/bash
 
 # --- 1. VARIABLES ---
-TIMESTAMP=$(date +"%Y-%m-%d %H:%M:%S")
 LOG_DIR="./logs"
 REPORT_FILE="$LOG_DIR/bau_activity.log"
 DISK_THRESHOLD=80
@@ -11,7 +10,9 @@ mkdir -p "$LOG_DIR"
 
 # --- 2. FUNCTIONS ---
 log_message() {
-    echo "[$TIMESTAMP] $1" | tee -a "$REPORT_FILE"
+    local current_time
+    current_time=$(date +"%Y-%m-%d %H:%M:%S")
+    echo "[$current_time] $1" | tee -a "$REPORT_FILE"
 }
 
 check_system_health() {
@@ -33,7 +34,7 @@ check_network_diagnostics() {
     log_message "--- Memulai Diagnostik Jaringan (Network Diagnostics) ---"
     # --- 3. LOOP / ITERATION ---
     for host in "${TARGETS[@]}"; do
-        if ping -c 1 -W 2 "$host" > /dev/null 2>&1; then
+        if ping -c 1 -W 2 "$host" > /dev/null 2>&1 || timeout 2 bash -c "echo > /dev/tcp/$host/443" > /dev/null 2>&1; then
             log_message "[OK] Koneksi ke $host berhasil."
         else
             log_message "[FAIL] Koneksi ke $host terputus!"
@@ -44,7 +45,7 @@ check_network_diagnostics() {
 cleanup_dummy_logs() {
     log_message "--- Menjalankan Pemeliharaan File System (Log Cleanup) ---"
     # Membuat 3 file log simulasi lama untuk dibersihkan otomatis
-    touch "$LOG_DIR/transaction_old_1.tmp" "$LOG_DIR/transaction_old_2.tmp"
+    touch "$LOG_DIR/transaction_old_1.tmp" "$LOG_DIR/transaction_old_2.tmp" "$LOG_DIR/transaction_old_3.tmp"
     COUNT=0
     for tmpfile in "$LOG_DIR"/*.tmp; do
         if [ -f "$tmpfile" ]; then

@@ -1,0 +1,36 @@
+name: AutoOps Automated BAU & Validation
+
+on:
+  push:
+    branches: [ "main" ]
+  schedule:
+    # Berjalan otomatis setiap hari pukul 02:00 WIB (19:00 UTC)
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+jobs:
+  validate-and-run-bau:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Ambil Kode Repositori
+        uses: actions/checkout@v4
+
+      - name: 2. Validasi Sintaks Bash & Python
+        run: |
+          bash -n scripts/bau_maintenance.sh
+          python3 -m py_compile scripts/security_audit.py app/server.py
+          echo "Semua sintaks Bash dan Python valid."
+
+      - name: 3. Jalankan Skrip Otomasi BAU Harian
+        run: |
+          chmod +x scripts/bau_maintenance.sh
+          ./scripts/bau_maintenance.sh
+
+      - name: 4. Verifikasi File Infrastruktur & SOP
+        run: |
+          test -f app/Dockerfile
+          test -f k8s/deployment.yaml
+          test -f cloud/main.tf
+          test -f docs/SOP_GOVERNANCE.md
+          test -f cron/autoops.cron
+          echo "Seluruh file infrastruktur dan dokumen governance lengkap."
